@@ -1,0 +1,217 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import TrustBadges from '../../components/TrustBadges.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import { locationData } from '../../data/locationContent';
+import { siteConfig } from '../../data/siteConfig';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return Object.keys(locationData).map(slug => ({
+    params: { slug },
+  }));
+};
+
+const { slug } = Astro.params;
+const loc = locationData[slug as string];
+if (!loc) return Astro.redirect('/404');
+
+const title = `Schlüsseldienst ${loc.name} | 24h Notdienst | ${loc.canton} | 0800 247 365`;
+const description = `Schlüsseldienst ${loc.name} ✓ 24h Notdienst ✓ In ${loc.arrivalTime} vor Ort ✓ Türöffnung ab CHF 149.- ✓ Festpreisgarantie ✓ Schlüsselnotdienst ${loc.name} ${loc.canton} ☎ 0800 247 365`;
+
+const nearbyLocations = siteConfig.locations.filter(l => l.slug !== slug).slice(0, 6);
+---
+
+<Layout title={title} description={description}>
+
+  <!-- Location Hero with Phone + Form Above the Fold -->
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+      <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] bg-accent rounded-full"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <nav class="text-sm text-white/60 mb-4" aria-label="Breadcrumb">
+            <a href="/" class="hover:text-white transition-colors">Start</a>
+            <span class="mx-2">/</span>
+            <a href="/standorte" class="hover:text-white transition-colors">Standorte</a>
+            <span class="mx-2">/</span>
+            <span class="text-white/90">{loc.name}</span>
+          </nav>
+
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">24/7 Notdienst in {loc.name} – Jetzt erreichbar</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Schlüsseldienst <span class="text-accent">{loc.name}</span>
+            <br />
+            <span class="text-2xl sm:text-3xl md:text-4xl">24h Schlüsselnotdienst {loc.canton}</span>
+          </h1>
+
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Ausgesperrt in {loc.name}? Unser <strong>zertifizierter Schlüsseldienst</strong> ist in <strong>{loc.arrivalTime}</strong> bei Ihnen. Schadenfreie Türöffnung ab <strong>CHF 149.-</strong>.
+          </p>
+
+          <a
+            href="tel:+41800247365"
+            class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group"
+          >
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            0800 247 365
+          </a>
+
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              {loc.arrivalTime} vor Ort
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              Festpreisgarantie
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              Schadenfreie Öffnung
+            </span>
+          </div>
+        </div>
+
+        <!-- Form Above the Fold -->
+        <div class="lg:mt-0 mt-2">
+          <ContactForm location={loc.name} />
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <TrustBadges />
+      </div>
+    </div>
+  </section>
+
+  <!-- Unique Location Content -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">
+        Ihr Schlüsseldienst in {loc.name} – Schnell, sicher und fair
+      </h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>{loc.introText}</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Warum Schlüsseldienst247 in {loc.name}?</h3>
+        <p>{loc.whyUsText}</p>
+
+        <div class="bg-surface rounded-xl p-6 border border-gray-100">
+          <h4 class="font-bold text-primary mb-3">Schlüsseldienst {loc.name} – Auf einen Blick:</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span><strong>Anfahrtszeit:</strong> {loc.arrivalTime}</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span><strong>Türöffnung ab:</strong> CHF 149.-</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span><strong>Verfügbarkeit:</strong> 24/7/365</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span><strong>Kanton:</strong> {loc.cantonFull} ({loc.canton})</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Einsatzgebiet in {loc.name} und Umgebung</h3>
+        <p>{loc.areaText}</p>
+
+        {loc.districts.length > 0 && (
+          <div>
+            <h4 class="font-bold text-primary mb-2">Wir bedienen folgende Stadtteile und Quartiere:</h4>
+            <div class="flex flex-wrap gap-2">
+              {loc.districts.map(d => (
+                <span class="inline-block bg-surface px-3 py-1 rounded-full text-sm text-text-muted border border-gray-100">{d}</span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Notfall-Schlüsseldienst {loc.name}</h3>
+        <p>{loc.emergencyText}</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Schlüsseldienst Kosten in {loc.name}</h3>
+        <p>{loc.costText}</p>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCards />
+  <ProcessSteps />
+
+  <CTABanner
+    title={`Ausgesperrt in ${loc.name}?`}
+    subtitle={`Unser Schlüsseldienst ${loc.name} ist in ${loc.arrivalTime} bei Ihnen. Jetzt anrufen!`}
+  />
+
+  <!-- Location-specific FAQ with Schema -->
+  <FAQ items={loc.faq} title={`Häufige Fragen zum Schlüsseldienst ${loc.name}`} />
+
+  <!-- Nearby Locations -->
+  <section class="py-16 md:py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-primary font-heading">
+          Schlüsseldienst in weiteren Städten
+        </h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        {nearbyLocations.map(l => (
+          <a
+            href={`/standorte/${l.slug}`}
+            class="group flex items-center gap-2 p-3 rounded-xl border border-gray-100 hover:border-primary/30 hover:shadow-md bg-white transition-all"
+          >
+            <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            <span class="font-medium text-sm text-primary">{l.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Schema.org Markup -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Locksmith",
+    "name": `Schlüsseldienst247 ${loc.name}`,
+    "url": `https://schluesseldienst247.ch/standorte/${loc.slug}`,
+    "telephone": "+41800247365",
+    "email": "info@schluesseldienst247.ch",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": loc.name,
+      "postalCode": loc.zip,
+      "addressRegion": loc.cantonFull,
+      "addressCountry": "CH"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "priceRange": "CHF 149 - CHF 499",
+    "areaServed": {
+      "@type": "City",
+      "name": loc.name
+    }
+  })} />
+</Layout>

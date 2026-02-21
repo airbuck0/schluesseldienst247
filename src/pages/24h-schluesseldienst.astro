@@ -1,0 +1,173 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqItems = [
+  { question: 'Ist der 24h Schlüsseldienst wirklich rund um die Uhr erreichbar?', answer: 'Ja, unsere Hotline 0800 247 365 ist 24 Stunden am Tag besetzt – nicht nur ein Anrufbeantworter, sondern echte Mitarbeiter, die Ihren Einsatz sofort koordinieren. Auch um 3 Uhr nachts oder am Sonntagmorgen erreichen Sie uns persönlich.' },
+  { question: 'Gibt es einen Nachtzuschlag beim 24h Schlüsseldienst?', answer: 'Für Einsätze zwischen 20:00 und 07:00 Uhr sowie an Wochenenden und Feiertagen kann ein moderater Zuschlag anfallen. Dieser beträgt in der Regel zwischen CHF 30.- und CHF 50.- und wird Ihnen vor der Arbeit transparent mitgeteilt. Tagsüber an Werktagen fallen keine Zuschläge an.' },
+  { question: 'Wie lange dauert es nachts, bis der Schlüsseldienst kommt?', answer: 'Auch nachts sind unsere Techniker in 15 bis 40 Minuten bei Ihnen. Da nachts weniger Verkehr herrscht, sind die Anfahrtszeiten oft sogar kürzer als tagsüber. Wir haben auch in der Nacht Bereitschaftstechniker in allen Regionen.' },
+  { question: 'Kann ich am Wochenende einen Schlüsseldienst rufen?', answer: 'Selbstverständlich. Unser 24 Stunden Schlüsseldienst arbeitet an allen 365 Tagen im Jahr – Samstag, Sonntag und Feiertage eingeschlossen. Für uns gibt es keinen Feierabend, wenn Sie unsere Hilfe brauchen.' },
+  { question: 'Ist der 24h Schlüsseldienst teurer als ein Termin tagsüber?', answer: 'Unsere Grundpreise bleiben gleich: Türöffnung ab CHF 149.-, Zylinderwechsel ab CHF 199.-. Der einzige Unterschied ist ein möglicher Nacht- oder Wochenendzuschlag, der vorab transparent kommuniziert wird. Es gibt keine versteckten Kosten.' },
+  { question: 'Welche Leistungen bietet der 24h Schlüsseldienst an?', answer: 'Unser Rund-um-die-Uhr-Service umfasst: Notfall-Türöffnungen, Schloss- und Zylinderwechsel, Schlüssel-Extraktion bei abgebrochenen Schlüsseln, Sicherung nach Einbruch, Auto-Türöffnungen und Tresoröffnungen. Alle Leistungen sind zu jeder Tages- und Nachtzeit verfügbar.' },
+];
+---
+
+<Layout
+  title="24h Schlüsseldienst Schweiz | Rund um die Uhr | 0800 247 365"
+  description="24h Schlüsseldienst in der Schweiz ✓ Rund um die Uhr erreichbar ✓ Auch nachts & am Wochenende ✓ 15-30 Min. vor Ort ✓ Festpreisgarantie ☎ 0800 247 365"
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">Jetzt erreichbar - 24/7/365</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            24h Schlüsseldienst <span class="text-accent">Schweiz</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Ihr <strong>24 Stunden Schlüsseldienst</strong> für die ganze Schweiz. Tag und Nacht, an Wochenenden und Feiertagen – wir sind immer für Sie da. Schnelle Hilfe zum Festpreis.
+          </p>
+          <a href="tel:+41800247365" class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group">
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            0800 247 365
+          </a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Tag & Nacht</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>365 Tage im Jahr</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Faire Festpreise</span>
+          </div>
+        </div>
+        <div class="lg:mt-0 mt-2"><ContactForm /></div>
+      </div>
+      <div class="mt-12"><TrustBadges /></div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">24h Schlüsseldienst – rund um die Uhr für Sie erreichbar</h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>Notfälle halten sich nicht an Öffnungszeiten. Ein verlorener Schlüssel am Samstagabend, eine zugefallene Tür nach Mitternacht oder ein defektes Schloss am Feiertag – solche Situationen können jederzeit eintreten. Genau deshalb bietet Schlüsseldienst247 einen echten <strong class="text-primary">24h Schlüsseldienst</strong> an, der nicht nur tagsüber, sondern auch nachts, am Wochenende und an allen Feiertagen zuverlässig für Sie da ist. Unsere Hotline wird durchgehend von geschulten Mitarbeitern betreut, die Ihren Einsatz sofort koordinieren können.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Was bedeutet «24 Stunden Schlüsseldienst» wirklich?</h3>
+        <p>Viele Schlüsseldienste werben mit einem 24-Stunden-Service, leiten Anrufe aber ausserhalb der Geschäftszeiten nur an einen Anrufbeantworter weiter. Bei Schlüsseldienst247 ist das grundlegend anders. Unser <strong class="text-primary">24 Stunden Schlüsseldienst</strong> bedeutet:</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Persönliche Erreichbarkeit</h4>
+            <p class="text-sm">Zu jeder Tages- und Nachtzeit erreichen Sie einen echten Mitarbeiter am Telefon – keinen Anrufbeantworter und keine Bandansage. Sofortige Beratung und Einsatzkoordination, egal wann Sie anrufen.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Bereitschaftstechniker vor Ort</h4>
+            <p class="text-sm">In allen Regionen haben wir auch nachts und am Wochenende Techniker in Bereitschaft. Das garantiert kurze Anfahrtszeiten rund um die Uhr – auch um 3 Uhr morgens oder am Ostersonntag.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Volles Leistungsspektrum</h4>
+            <p class="text-sm">Nachts und am Wochenende bieten wir denselben Umfang an Dienstleistungen wie tagsüber: Türöffnung, Schloss wechseln, Zylindertausch, Auto-Öffnung und Tresoröffnung. Keine Einschränkungen.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Transparente Preisgestaltung</h4>
+            <p class="text-sm">Unser 24h-Service arbeitet mit klaren Preisen. Tagsüber gelten die Standardtarife, nachts und am Wochenende gibt es einen moderaten, vorab kommunizierten Zuschlag. Keine Überraschungen.</p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Nachtservice: Schnelle Hilfe auch nach Mitternacht</h3>
+        <p>Besonders nachts fühlt sich eine Aussperrung besonders belastend an. Man steht müde, frierend und ratlos vor der Tür und weiss nicht, wohin. Unser Nachtservice ist genau für solche Situationen konzipiert. Auch zwischen 22 Uhr und 6 Uhr morgens haben wir Techniker in Bereitschaft, die innerhalb von 15 bis 40 Minuten bei Ihnen sein können. Dank des geringeren Verkehrsaufkommens nachts sind unsere Monteure oft sogar schneller als am Tag. Und das Beste: Auch nachts arbeiten unsere Profis schadenfrei und zu fairen Preisen. Der Nachtzuschlag beträgt in der Regel nur CHF 30.- bis CHF 50.- und wird Ihnen vorab transparent mitgeteilt.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Wochenend- und Feiertagsservice</h3>
+        <p>Am Wochenende und an Feiertagen sind die meisten Geschäfte geschlossen – nicht so unser <strong class="text-primary">24h Schlüsseldienst</strong>. Gerade an Feiertagen wie Weihnachten, Neujahr, Ostern oder am Schweizer Nationalfeiertag häufen sich die Aussperrungen: Man ist zu Besuch, die Routine ist anders als gewöhnlich, und schnell ist der Schlüssel vergessen. Schlüsseldienst247 ist an jedem einzelnen Tag des Jahres für Sie erreichbar. Unsere Techniker arbeiten in Schichtdienst, sodass immer qualifizierte Fachkräfte verfügbar sind – egal ob Samstagabend oder Weihnachtsmorgen.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Preisgestaltung: Tagsüber, nachts und am Wochenende</h3>
+        <p>Transparenz bei den Kosten ist uns besonders wichtig. Hier ein Überblick über unsere Preisstruktur:</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-primary text-white">
+                <th class="px-4 py-3 text-left rounded-tl-lg">Zeitraum</th>
+                <th class="px-4 py-3 text-left">Türöffnung ab</th>
+                <th class="px-4 py-3 text-left rounded-tr-lg">Zuschlag</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-100">
+                <td class="px-4 py-3 font-medium">Mo-Fr, 07:00-20:00</td>
+                <td class="px-4 py-3">CHF 149.-</td>
+                <td class="px-4 py-3 text-success font-medium">Kein Zuschlag</td>
+              </tr>
+              <tr class="border-b border-gray-100 bg-surface">
+                <td class="px-4 py-3 font-medium">Mo-Fr, 20:00-07:00</td>
+                <td class="px-4 py-3">CHF 179.-</td>
+                <td class="px-4 py-3">Nachtzuschlag</td>
+              </tr>
+              <tr class="border-b border-gray-100">
+                <td class="px-4 py-3 font-medium">Samstag & Sonntag</td>
+                <td class="px-4 py-3">CHF 179.-</td>
+                <td class="px-4 py-3">Wochenendzuschlag</td>
+              </tr>
+              <tr class="bg-surface">
+                <td class="px-4 py-3 font-medium rounded-bl-lg">Feiertage</td>
+                <td class="px-4 py-3">CHF 199.-</td>
+                <td class="px-4 py-3 rounded-br-lg">Feiertagszuschlag</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm italic">Alle Preise verstehen sich als Festpreise inklusive Anfahrt. Keine versteckten Kosten.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Warum ein 24h Schlüsseldienst unverzichtbar ist</h3>
+        <p>In einer modernen Gesellschaft, in der Menschen rund um die Uhr unterwegs sind, ist ein durchgehend verfügbarer Schlüsseldienst kein Luxus, sondern eine Notwendigkeit. Schichtarbeiter, die um 4 Uhr morgens nach Hause kommen, Eltern, die nachts aus dem Spital zurückkehren, Reisende, die spät von einem Flug landen – sie alle brauchen die Gewissheit, dass im Notfall professionelle Hilfe erreichbar ist. Schlüsseldienst247 bietet diese Sicherheit. Mit unserem flächendeckenden Netzwerk und der durchgehenden Erreichbarkeit sind wir der verlässliche Partner für alle, die unabhängig von der Uhrzeit Hilfe benötigen. Ein Anruf genügt, und unsere Fachkraft macht sich sofort auf den Weg zu Ihnen.</p>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCards />
+  <CTABanner title="Jetzt anrufen – auch mitten in der Nacht!" subtitle="Unser 24h Schlüsseldienst ist rund um die Uhr erreichbar. Schnelle Hilfe bei Aussperrung, Schlüsselverlust und Schlossdefekt." />
+  <FAQ items={faqItems} title="Häufige Fragen zum 24h Schlüsseldienst" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "24h Schlüsseldienst Schweiz",
+    "provider": {
+      "@type": "Locksmith",
+      "name": "Schlüsseldienst247",
+      "telephone": "+41800247365",
+      "url": "https://schluesseldienst247.ch"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Schweiz"
+    },
+    "serviceType": "24 Stunden Schlüsseldienst",
+    "description": "24h Schlüsseldienst in der Schweiz – rund um die Uhr erreichbar, auch nachts, am Wochenende und an Feiertagen. Notfall-Türöffnung ab CHF 149.- zum Festpreis.",
+    "hoursAvailable": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "CHF",
+      "lowPrice": "149",
+      "highPrice": "499",
+      "offerCount": "6",
+      "offers": [
+        { "@type": "Offer", "name": "Türöffnung tagsüber", "price": "149", "priceCurrency": "CHF" },
+        { "@type": "Offer", "name": "Türöffnung nachts/Wochenende", "price": "179", "priceCurrency": "CHF" },
+        { "@type": "Offer", "name": "Türöffnung Feiertag", "price": "199", "priceCurrency": "CHF" },
+        { "@type": "Offer", "name": "Zylinderwechsel", "price": "199", "priceCurrency": "CHF" }
+      ]
+    }
+  })} />
+</Layout>

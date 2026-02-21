@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqItems = [
+  { question: 'Wie finde ich einen Schlüsseldienst in der Nähe?', answer: 'Am einfachsten erreichen Sie uns über unsere kostenlose Hotline 0800 247 365. Unser System ermittelt automatisch den nächsten verfügbaren Techniker in Ihrer Region. Mit über 17 Standorten in der ganzen Schweiz ist immer ein Fachmann in Ihrer Nähe – durchschnittlich nur 15-30 Minuten entfernt.' },
+  { question: 'In welchen Städten ist Schlüsseldienst247 vertreten?', answer: 'Wir haben Techniker in allen grossen Schweizer Städten: Zürich, Bern, Basel, Luzern, Winterthur, St. Gallen, Aarau, Chur, Zug, Solothurn, Thun, Schaffhausen, Biel, Olten, Wil, Baden und Frauenfeld. Auch in den umliegenden Gemeinden sind wir schnell bei Ihnen.' },
+  { question: 'Wie schnell ist ein Schlüsseldienst in meiner Nähe vor Ort?', answer: 'Dank unseres dichten Netzwerks an Standorten beträgt die durchschnittliche Anfahrtszeit nur 15 bis 30 Minuten. In Stadtzentren sind unsere Techniker oft sogar schneller. Bei der telefonischen Aufnahme teilen wir Ihnen die voraussichtliche Ankunftszeit mit.' },
+  { question: 'Kostet die Anfahrt des Schlüsseldienstes extra?', answer: 'Nein. Bei Schlüsseldienst247 sind die Anfahrtskosten bereits im Festpreis enthalten. Sie zahlen keine separaten Anfahrtspauschalen oder Kilometergelder. Der Preis, den wir Ihnen am Telefon nennen, ist der Endpreis – garantiert.' },
+  { question: 'Woran erkenne ich einen seriösen Schlüsseldienst in meiner Nähe?', answer: 'Achten Sie auf folgende Merkmale: eine lokale Schweizer Telefonnummer, transparente Preisangaben auf der Website, Festpreisgarantie vor Arbeitsbeginn, positive Google-Bewertungen und eine nachweisbare Geschäftsadresse. Schlüsseldienst247 erfüllt all diese Kriterien als zertifizierter Fachbetrieb.' },
+  { question: 'Kann ich einen Schlüsseldienst in der Nähe auch für geplante Arbeiten beauftragen?', answer: 'Selbstverständlich. Neben dem Notdienst bieten wir auch Terminvereinbarungen für geplante Arbeiten an: Schloss wechseln, Schlüssel nachmachen, Sicherheitsberatung oder Einbruchschutz-Montage. Rufen Sie uns an und vereinbaren Sie einen Wunschtermin.' },
+];
+---
+
+<Layout
+  title="Schlüsseldienst in der Nähe | 15-30 Min. vor Ort | 0800 247 365"
+  description="Schlüsseldienst in der Nähe gesucht? ✓ 17+ Standorte in der Schweiz ✓ 15-30 Min. vor Ort ✓ Festpreisgarantie ✓ 24/7 Notdienst ☎ 0800 247 365"
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">Schlüsseldienst in Ihrer Nähe</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Schlüsseldienst <span class="text-accent">in der Nähe</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Sie suchen einen <strong>Schlüsseldienst in der Nähe</strong>? Mit über 17 Standorten in der Schweiz sind wir in 15-30 Minuten bei Ihnen. Schnell, zuverlässig und zum Festpreis.
+          </p>
+          <a href="tel:+41800247365" class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group">
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            0800 247 365
+          </a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>17+ Standorte</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>15-30 Min. vor Ort</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Festpreisgarantie</span>
+          </div>
+        </div>
+        <div class="lg:mt-0 mt-2"><ContactForm /></div>
+      </div>
+      <div class="mt-12"><TrustBadges /></div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">Schlüsseldienst in der Nähe finden – schnell und zuverlässig</h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>Wer sich ausgesperrt hat oder dringend einen <strong class="text-primary">Schlüsseldienst in der Nähe</strong> benötigt, möchte vor allem eines: schnelle Hilfe. Bei Schlüsseldienst247 verstehen wir das. Deshalb haben wir ein schweizweites Netzwerk mit über 17 Standorten aufgebaut, damit Sie nie lange auf Hilfe warten müssen. Egal ob in Zürich, Bern, Basel, Luzern oder einer kleineren Gemeinde – unser <strong class="text-primary">Schlüsselservice in der Nähe</strong> ist in der Regel innerhalb von 15 bis 30 Minuten bei Ihnen vor Ort.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Warum die Nähe des Schlüsseldienstes entscheidend ist</h3>
+        <p>Die Anfahrtszeit ist einer der wichtigsten Faktoren bei der Wahl eines Schlüsseldienstes. Wer bei Kälte, Regen oder spät nachts vor der verschlossenen Tür steht, braucht einen Dienstleister, der wirklich in der Nähe stationiert ist. Viele unseriöse Anbieter werben mit lokaler Präsenz, schicken aber Techniker aus weit entfernten Städten. Die Folge: lange Wartezeiten und überhöhte Anfahrtskosten. Bei Schlüsseldienst247 ist das anders. Unsere Techniker wohnen und arbeiten in den Regionen, die sie betreuen. Das garantiert nicht nur kurze Anfahrtswege, sondern auch Ortskenntnis und Vertrautheit mit den lokalen Gegebenheiten.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Unsere Standorte in der ganzen Schweiz</h3>
+        <p>Schlüsseldienst247 ist in allen wichtigen Schweizer Städten und Regionen vertreten. Ob Sie einen <strong class="text-primary">Schlüsselnotdienst in der Nähe</strong> von <a href="/standorte/zuerich" class="text-accent underline">Zürich</a> benötigen, in <a href="/standorte/bern" class="text-accent underline">Bern</a> ausgesperrt sind oder in <a href="/standorte/basel" class="text-accent underline">Basel</a> den Schlüssel verloren haben – wir sind für Sie da. Auch in <a href="/standorte/luzern" class="text-accent underline">Luzern</a>, <a href="/standorte/winterthur" class="text-accent underline">Winterthur</a>, <a href="/standorte/st-gallen" class="text-accent underline">St. Gallen</a>, <a href="/standorte/aarau" class="text-accent underline">Aarau</a> und vielen weiteren Städten haben wir Techniker stationiert.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Region Zürich</h4>
+            <p class="text-sm">Zürich, Winterthur, Baden, Wil und umliegende Gemeinden. Anfahrt in der Regel unter 20 Minuten.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Region Bern & Mittelland</h4>
+            <p class="text-sm">Bern, Thun, Solothurn, Biel, Olten und weitere Städte im Mittelland. Schnelle Verfügbarkeit garantiert.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Region Basel & Ostschweiz</h4>
+            <p class="text-sm">Basel, St. Gallen, Schaffhausen, Frauenfeld, Chur und umliegende Gebiete. Auch ländliche Regionen abgedeckt.</p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">So finden Sie den besten Schlüsseldienst in Ihrer Nähe</h3>
+        <p>Bei der Suche nach einem <strong class="text-primary">Schlüsseldienst in der Nähe</strong> sollten Sie auf einige wichtige Kriterien achten, um nicht an einen unseriösen Anbieter zu geraten. In der Schweiz gibt es leider immer wieder Berichte über überhöhte Rechnungen und mangelnde Qualität. Folgende Punkte helfen Ihnen, einen vertrauenswürdigen Anbieter zu erkennen:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Lokale Präsenz:</strong> Achten Sie darauf, dass der Anbieter tatsächlich Techniker in Ihrer Region hat. Fragen Sie nach der voraussichtlichen Anfahrtszeit.</li>
+          <li><strong>Festpreisgarantie:</strong> Seriöse Schlüsseldienste nennen Ihnen den Preis bereits am Telefon und garantieren diesen schriftlich.</li>
+          <li><strong>Schweizer Telefonnummer:</strong> Eine Schweizer Nummer mit Ortsvorwahl oder eine 0800-Nummer ist ein gutes Zeichen. Vorsicht bei ausländischen Nummern.</li>
+          <li><strong>Google-Bewertungen:</strong> Prüfen Sie die Bewertungen anderer Kunden. Schlüsseldienst247 hat eine durchschnittliche Bewertung von 4.9 von 5 Sternen.</li>
+          <li><strong>Zertifizierung:</strong> Ein seriöser Schlüsseldienst beschäftigt ausgebildete und zertifizierte Fachkräfte mit regelmässiger Weiterbildung.</li>
+        </ul>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Transparente Preise ohne versteckte Kosten</h3>
+        <p>Ein häufiges Problem bei der Suche nach einem <strong class="text-primary">Schlüsselservice in der Nähe</strong> sind intransparente Preise. Manche Anbieter locken mit niedrigen Preisen, schlagen dann aber hohe Anfahrtspauschalen, Materialkosten oder Wochenendzuschläge drauf. Bei Schlüsseldienst247 gibt es das nicht. Unsere Festpreisgarantie bedeutet: Der Preis, den wir Ihnen am Telefon nennen, ist der Endpreis. Keine versteckten Kosten, keine Überraschungen auf der Rechnung. Eine Türöffnung beginnt bei CHF 149.-, der Zylinderwechsel bei CHF 199.-. Und die Anfahrt ist bereits im Preis inbegriffen.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Ihr Vorteil: Lokale Techniker mit Fachkompetenz</h3>
+        <p>Unsere Monteure sind nicht nur schnell bei Ihnen, sondern auch bestens ausgebildet. Jeder Techniker durchläuft eine umfassende Schulung und bildet sich regelmässig weiter. Ob klassische Schliesszylinder, moderne elektronische Zutrittssysteme oder hochsichere Tresorschlösser – unsere Fachkräfte kennen sich mit allen Systemen aus. Zudem sind unsere Techniker in ihren Regionen verwurzelt und kennen die örtlichen Gegebenheiten. Das beschleunigt nicht nur die Anfahrt, sondern sorgt auch dafür, dass Sie von einem Ansprechpartner betreut werden, der Ihre Situation versteht und massgeschneiderte Lösungen anbieten kann.</p>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCards />
+  <CTABanner title="Schlüsseldienst in der Nähe gesucht?" subtitle="Rufen Sie jetzt an – unser nächster Techniker ist in 15-30 Minuten bei Ihnen. Kostenlose Beratung und Festpreisgarantie." />
+  <FAQ items={faqItems} title="Häufige Fragen zum Schlüsseldienst in der Nähe" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Schlüsseldienst in der Nähe",
+    "provider": {
+      "@type": "Locksmith",
+      "name": "Schlüsseldienst247",
+      "telephone": "+41800247365",
+      "url": "https://schluesseldienst247.ch"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Schweiz"
+    },
+    "serviceType": "Schlüsseldienst",
+    "description": "Lokaler Schlüsseldienst in der Nähe mit über 17 Standorten in der Schweiz. Schnelle Hilfe in 15-30 Minuten bei Aussperrung, Schlüsselverlust und Schlossreparatur.",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "CHF",
+      "price": "149",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "CHF",
+        "price": "149",
+        "description": "Türöffnung ab CHF 149.-"
+      }
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Schlüsseldienst Leistungen",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Türöffnung", "description": "Schadenfreie Notöffnung bei Aussperrung" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Schloss wechseln", "description": "Zylindertausch und Schlossreparatur" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Schlüssel nachmachen", "description": "Kopien aller Schlüsseltypen" } }
+      ]
+    }
+  })} />
+</Layout>

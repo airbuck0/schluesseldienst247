@@ -1,0 +1,153 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqItems = [
+  { question: 'Was ist ein Schlüsselnotdienst?', answer: 'Ein Schlüsselnotdienst ist ein spezialisierter Dienstleister, der bei Notfällen rund um Schlüssel und Schlösser hilft – insbesondere bei Aussperrungen, abgebrochenen Schlüsseln, verlorenen Schlüsseln oder nach Einbrüchen. Im Gegensatz zum regulären Schlüsseldienst ist der Notdienst 24 Stunden am Tag verfügbar, auch an Wochenenden und Feiertagen.' },
+  { question: 'Was tun, wenn ich mich ausgesperrt habe?', answer: 'Bleiben Sie ruhig und versuchen Sie nicht, die Tür selbst aufzubrechen – das verursacht oft teure Schäden am Schloss und Türrahmen. Prüfen Sie, ob ein Fenster offen ist (nur im Erdgeschoss sicher). Rufen Sie dann unsere Notfall-Hotline 0800 247 365 an. Unser Techniker ist in 15-30 Minuten bei Ihnen und öffnet die Tür in über 95% der Fälle schadenfrei.' },
+  { question: 'Wie viel kostet ein Schlüsselnotdienst in der Schweiz?', answer: 'Bei Schlüsseldienst247 kostet eine Notöffnung ab CHF 149.- zum Festpreis. Dieser Preis beinhaltet Anfahrt, Arbeit und Material. Es gibt keine versteckten Zuschläge. Nachts und am Wochenende kann ein geringer Aufpreis anfallen, der Ihnen aber vor der Arbeit transparent mitgeteilt wird.' },
+  { question: 'Wird meine Tür bei der Notöffnung beschädigt?', answer: 'In über 95% der Fälle öffnen unsere zertifizierten Techniker die Tür komplett schadenfrei. Wir verwenden spezielle Öffnungswerkzeuge und moderne Techniken, die das Schloss und die Tür intakt lassen. Nur in seltenen Ausnahmefällen ist eine zerstörende Öffnung notwendig – darüber informieren wir Sie immer vorher.' },
+  { question: 'Wann sollte ich den Schlüsselnotdienst rufen?', answer: 'Rufen Sie den Notdienst an, wenn: Sie sich ausgesperrt haben, Ihr Schlüssel im Schloss abgebrochen ist, Sie Ihren Schlüssel verloren haben und das Schloss wechseln müssen, nach einem Einbruch oder Einbruchversuch das Schloss beschädigt ist, oder Ihre Tür sich nicht mehr öffnen lässt. Jede Situation, in der Sie dringend Zugang benötigen, ist ein Notfall.' },
+  { question: 'Arbeitet der Schlüsselnotdienst auch an Feiertagen?', answer: 'Ja, unser Schlüsselnotdienst ist 365 Tage im Jahr erreichbar – auch an Weihnachten, Ostern, am 1. August und allen anderen Feiertagen. Notfälle kennen keine Feiertage, und wir auch nicht. Rufen Sie einfach unsere Hotline 0800 247 365 an.' },
+];
+---
+
+<Layout
+  title="Schlüsselnotdienst Schweiz | 24/7 Notfall-Türöffnung | 0800 247 365"
+  description="Schlüsselnotdienst Schweiz ✓ 24/7 Notfall-Türöffnung ✓ In 15-30 Min. vor Ort ✓ Schadenfreie Öffnung ✓ Festpreisgarantie ab CHF 149.- ☎ 0800 247 365"
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-cta-red rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">24/7 Schlüsselnotdienst</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Schlüsselnotdienst <span class="text-accent">Schweiz</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Ausgesperrt? Schlüssel verloren? Unser <strong>Schlüsselnotdienst</strong> ist rund um die Uhr für Sie da. Schadenfreie Türöffnung in 15-30 Minuten – zum garantierten Festpreis.
+          </p>
+          <a href="tel:+41800247365" class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group">
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            0800 247 365
+          </a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>24/7 Notdienst</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Schadenfreie Öffnung</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Ab CHF 149.-</span>
+          </div>
+        </div>
+        <div class="lg:mt-0 mt-2"><ContactForm /></div>
+      </div>
+      <div class="mt-12"><TrustBadges /></div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">Schlüsselnotdienst – professionelle Soforthilfe bei Aussperrung</h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>Eine Aussperrung gehört zu den unangenehmsten Alltagssituationen: Die Tür fällt ins Schloss, der Schlüssel liegt drinnen, und plötzlich steht man hilflos vor der eigenen Wohnung. Genau in solchen Momenten brauchen Sie einen professionellen <strong class="text-primary">Schlüsselnotdienst</strong>, der schnell und zuverlässig hilft. Schlüsseldienst247 ist Ihr Partner für Notfall-Türöffnungen in der gesamten Schweiz – 24 Stunden am Tag, 7 Tage die Woche, 365 Tage im Jahr.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Wann brauchen Sie einen Schlüsselnotdienst?</h3>
+        <p>Es gibt verschiedene Situationen, in denen ein <strong class="text-primary">Schlüsselnotdienst in der Nähe</strong> die richtige Wahl ist. Die häufigsten Notfälle, bei denen unsere Kunden uns kontaktieren:</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Tür zugefallen</h4>
+            <p class="text-sm">Der Klassiker: Die Tür schnappt zu, während der Schlüssel noch in der Wohnung liegt. Besonders häufig bei Türen mit Schnappschloss. Unsere Techniker öffnen diese Schlösser in der Regel innerhalb weniger Minuten – komplett schadenfrei.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Schlüssel verloren</h4>
+            <p class="text-sm">Wenn der Schlüssel weg ist, müssen Sie nicht nur die Tür öffnen, sondern auch das Schloss wechseln lassen. Unser Notdienst erledigt beides in einem Einsatz: Türöffnung und sofortiger Zylindertausch für Ihre Sicherheit.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Schlüssel abgebrochen</h4>
+            <p class="text-sm">Ein abgebrochener Schlüssel im Schloss ist nicht nur ärgerlich, sondern blockiert auch das gesamte Schloss. Unsere Fachkräfte extrahieren den abgebrochenen Schlüssel und prüfen, ob der Zylinder noch funktionsfähig ist.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Nach Einbruch</h4>
+            <p class="text-sm">Nach einem Einbruch oder Einbruchversuch muss das beschädigte Schloss sofort ausgetauscht werden. Unser Notdienst sichert Ihr Zuhause mit einem neuen Schloss und berät Sie zu weiterem Einbruchschutz.</p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Schadenfreie Türöffnung: So arbeitet unser Notdienst</h3>
+        <p>Die grösste Sorge vieler Kunden bei einer Notöffnung ist die Beschädigung der Tür oder des Schlosses. Bei Schlüsseldienst247 setzen wir deshalb konsequent auf schadenfreie Öffnungsmethoden. Unsere zertifizierten Techniker beherrschen verschiedene professionelle Techniken, die das Schloss und die Tür intakt lassen. Dazu gehören unter anderem die Nutzung von Spezialwerkzeugen wie Lockpicking-Sets, Öffnungsnadeln und pneumatischen Hilfsmitteln. In über 95 Prozent aller Einsätze können wir die Tür komplett ohne Beschädigung öffnen. Sollte in seltenen Ausnahmefällen – etwa bei Hochsicherheitsschlössern – eine destruktive Öffnung notwendig sein, besprechen wir das vorab mit Ihnen und tauschen das Schloss sofort aus.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Schritt für Schritt: Was tun bei einer Aussperrung?</h3>
+        <p>Wenn Sie sich ausgesperrt haben, befolgen Sie diese Schritte für eine schnelle Lösung:</p>
+        <ol class="list-decimal pl-6 space-y-3">
+          <li><strong>Ruhe bewahren:</strong> Versuchen Sie nicht, die Tür selbst zu öffnen. Gewaltanwendung führt fast immer zu teuren Schäden an Türblatt, Schloss und Rahmen, die mehrere hundert Franken kosten können.</li>
+          <li><strong>Situation prüfen:</strong> Ist ein Fenster gekippt oder offen (nur im Erdgeschoss prüfen)? Gibt es einen Zweitschlüssel bei Nachbarn, Verwandten oder der Hausverwaltung?</li>
+          <li><strong>Notdienst anrufen:</strong> Rufen Sie unsere kostenlose Hotline 0800 247 365 an. Wir beraten Sie telefonisch und schicken sofort einen Techniker zu Ihnen.</li>
+          <li><strong>Identität bereithalten:</strong> Halten Sie einen Ausweis bereit, damit der Techniker sicherstellen kann, dass Sie zugangsberechtigt sind. Das ist ein Zeichen für Seriosität.</li>
+          <li><strong>Festpreis bestätigen:</strong> Bevor der Techniker mit der Arbeit beginnt, nennt er Ihnen den Festpreis. Erst nach Ihrer Zustimmung wird gearbeitet.</li>
+        </ol>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Faire Preise ohne böse Überraschungen</h3>
+        <p>Gerade im Notfall versuchen manche unseriöse Anbieter, die Situation auszunutzen und überhöhte Preise zu verlangen. Schlüsseldienst247 steht für absolute Preistransparenz. Unsere Notöffnung kostet ab CHF 149.- zum Festpreis, inklusive Anfahrt. Für Nachteinsätze und Wochenendeinsätze kann ein moderater Zuschlag anfallen, der Ihnen aber vor Arbeitsbeginn klar kommuniziert wird. So behalten Sie auch im Notfall die volle Kostenkontrolle. Wir stellen Ihnen zudem eine detaillierte Rechnung aus, die Sie bei Ihrer Hausratversicherung einreichen können – viele Versicherungen übernehmen die Kosten für den Schlüsselnotdienst teilweise oder vollständig.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Zertifizierte Techniker für Ihre Sicherheit</h3>
+        <p>Wenn Sie einen Fremden an Ihre Tür lassen, muss Vertrauen im Vordergrund stehen. Deshalb beschäftigen wir ausschliesslich ausgebildete und zertifizierte Schlüsselfachkräfte mit einwandfreiem Leumund. Jeder Techniker trägt einen Firmenausweis und kommt in einem gekennzeichneten Fahrzeug. So wissen Sie immer, wen Sie vor sich haben. Unsere Mitarbeiter bilden sich regelmässig weiter und sind mit den neusten Schliesssystemen und Öffnungstechniken vertraut.</p>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCards />
+  <CTABanner title="Ausgesperrt? Jetzt Notdienst rufen!" subtitle="Unser Schlüsselnotdienst ist rund um die Uhr erreichbar. In 15-30 Minuten sind wir bei Ihnen – mit Festpreisgarantie." />
+  <FAQ items={faqItems} title="Häufige Fragen zum Schlüsselnotdienst" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Schlüsselnotdienst Schweiz",
+    "provider": {
+      "@type": "Locksmith",
+      "name": "Schlüsseldienst247",
+      "telephone": "+41800247365",
+      "url": "https://schluesseldienst247.ch"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Schweiz"
+    },
+    "serviceType": "Schlüsselnotdienst",
+    "description": "24/7 Schlüsselnotdienst in der Schweiz. Schadenfreie Notfall-Türöffnung bei Aussperrung, Schlüsselverlust und nach Einbruch. Festpreisgarantie ab CHF 149.-.",
+    "availableChannel": {
+      "@type": "ServiceChannel",
+      "servicePhone": {
+        "@type": "ContactPoint",
+        "telephone": "+41800247365",
+        "contactType": "customer service",
+        "availableLanguage": "German",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      }
+    },
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "CHF",
+      "price": "149",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "CHF",
+        "price": "149",
+        "description": "Notfall-Türöffnung ab CHF 149.-"
+      }
+    }
+  })} />
+</Layout>

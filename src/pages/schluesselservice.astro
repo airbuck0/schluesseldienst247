@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqItems = [
+  { question: 'Was ist ein Schlüsselservice?', answer: 'Ein Schlüsselservice umfasst alle Dienstleistungen rund um Schlüssel und Schlösser: Schlüssel nachmachen, Schlösser reparieren, Zylinder wechseln, Sicherheitsberatung und natürlich Notöffnungen bei Aussperrungen. Schlüsseldienst247 bietet Ihnen diesen Service rund um die Uhr in der ganzen Schweiz.' },
+  { question: 'Was kostet ein Schlüsselservice in der Schweiz?', answer: 'Die Kosten hängen von der Dienstleistung ab: Schlüssel nachmachen ab CHF 29.-, Türöffnung ab CHF 149.-, Zylinderwechsel ab CHF 199.-, Einbruchschutz auf Anfrage. Wir arbeiten immer mit Festpreisgarantie.' },
+  { question: 'Kann ich auch ohne Notfall einen Schlüsselservice beauftragen?', answer: 'Ja, neben unserem 24h Notdienst bieten wir auch geplante Dienstleistungen an: Schlüssel nachmachen, Schlösser austauschen, Sicherheitsberatung und Montage von Zusatzschlössern. Vereinbaren Sie einfach einen Termin.' },
+  { question: 'Macht der Schlüsselservice auch Sicherheitsschlüssel nach?', answer: 'Ja, wir können die meisten Sicherheitsschlüssel nachmachen – vorausgesetzt, Sie haben die Sicherungskarte. Für geschützte Profile benötigen wir den Nachweis der Berechtigung.' },
+  { question: 'Bieten Sie auch elektronische Schliesssysteme an?', answer: 'Ja, wir beraten, verkaufen und installieren moderne elektronische Zutrittssysteme, Fingerprint-Schlösser und Smart Locks. Fragen Sie uns nach den Möglichkeiten.' },
+];
+---
+
+<Layout
+  title="Schlüsselservice Schweiz | 24h Schlüsseldienst | Schlüssel nachmachen ab CHF 29.-"
+  description="Professioneller Schlüsselservice in der ganzen Schweiz ✓ Schlüssel nachmachen ✓ Schloss wechseln ✓ Türöffnung ✓ Einbruchschutz ✓ 24h Notdienst ☎ 0800 247 365"
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">Schweizweiter Schlüsselservice</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Schlüsselservice <span class="text-accent">Schweiz</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Ihr kompetenter <strong>Schlüsselservice</strong> für die ganze Schweiz. Von der einfachen Schlüsselkopie bis zur komplexen Schliesslösung – wir sind Ihr Partner für alles rund um Schlüssel und Schlösser.
+          </p>
+          <a href="tel:+41800247365" class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group">
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            0800 247 365
+          </a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>17+ Standorte</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Alle Schlüsseltypen</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Faire Festpreise</span>
+          </div>
+        </div>
+        <div class="lg:mt-0 mt-2"><ContactForm /></div>
+      </div>
+      <div class="mt-12"><TrustBadges /></div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">Umfassender Schlüsselservice für jeden Bedarf</h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>Ein professioneller <strong class="text-primary">Schlüsselservice</strong> ist weit mehr als nur Türen öffnen. Bei Schlüsseldienst247 erhalten Sie das gesamte Spektrum an Dienstleistungen rund um Schlüssel, Schlösser und Sicherheitstechnik. Unsere zertifizierten Techniker sind in der ganzen Schweiz für Sie im Einsatz.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Unsere Schlüsselservice-Leistungen</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Schlüssel nachmachen</h4>
+            <p class="text-sm">Kopien aller gängigen Schlüsseltypen: Haustürschlüssel, Wohnungsschlüssel, Briefkastenschlüssel, Garagenschlüssel und Sicherheitsschlüssel. Ab CHF 29.-.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Schloss wechseln & reparieren</h4>
+            <p class="text-sm">Professioneller Zylindertausch und Schlossreparatur. Alle Marken und Modelle. Auch nach Einbruch oder Schlüsselverlust. Ab CHF 199.-.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Notfall-Türöffnung</h4>
+            <p class="text-sm">24h Notdienst bei Aussperrungen. Schadenfreie Öffnung in 15-30 Minuten. Festpreisgarantie ab CHF 149.-.</p>
+          </div>
+          <div class="bg-surface p-4 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Einbruchschutz & Beratung</h4>
+            <p class="text-sm">Sicherheitsberatung, Montage von Panzerriegeln, Zusatzschlössern und elektronischen Zutrittssystemen. Kostenlose Erstberatung.</p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Schlüsselservice in der Nähe</h3>
+        <p>Mit über 17 Standorten in der Schweiz sind wir immer in Ihrer Nähe. Ob in <a href="/standorte/zuerich" class="text-accent underline">Zürich</a>, <a href="/standorte/bern" class="text-accent underline">Bern</a>, <a href="/standorte/basel" class="text-accent underline">Basel</a> oder <a href="/standorte/luzern" class="text-accent underline">Luzern</a> – unser <strong class="text-primary">Schlüsselservice in der Nähe</strong> ist schnell und zuverlässig bei Ihnen.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Qualität und Vertrauen</h3>
+        <p>Als zertifizierter Fachbetrieb arbeiten wir mit Schweizer Präzision. Unsere Techniker bilden sich regelmässig weiter und kennen die neusten Schliesstechnologien. Über 5'000 zufriedene Kunden und eine Bewertung von 4.9/5 Sternen sprechen für unsere Arbeit.</p>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCards />
+  <CTABanner title="Schlüsselservice gesucht?" subtitle="Ob Notfall oder geplanter Einsatz – rufen Sie jetzt an für schnelle und kompetente Hilfe." />
+  <FAQ items={faqItems} title="Häufige Fragen zum Schlüsselservice" />
+</Layout>

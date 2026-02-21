@@ -1,0 +1,159 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqItems = [
+  { question: 'Was gilt als Notfall beim Schlüsseldienst?', answer: 'Als Notfall gilt jede Situation, in der Sie dringend und sofort Zugang zu einem verschlossenen Raum, Gebäude oder Fahrzeug benötigen: Aussperrung aus der Wohnung, abgebrochener Schlüssel, blockiertes Schloss, Türöffnung nach einem medizinischen Notfall, Sicherung nach Einbruch oder ein eingesperrtes Kind bzw. Haustier. In all diesen Fällen ist unser Notfall Schlüsseldienst sofort für Sie da.' },
+  { question: 'Übernimmt die Versicherung die Kosten für den Notfall Schlüsseldienst?', answer: 'In vielen Fällen ja. Die Hausratversicherung deckt häufig die Kosten einer Notöffnung ab, insbesondere bei Schlüsselverlust oder nach Einbruch. Einige Versicherungen haben auch spezielle Assistance-Leistungen, die den Schlüsselnotdienst einschliessen. Wir stellen Ihnen eine detaillierte Rechnung mit allen Angaben aus, die Ihre Versicherung benötigt. Prüfen Sie Ihre Police oder kontaktieren Sie Ihren Versicherer vorab.' },
+  { question: 'Wie teuer ist ein Notfall Schlüsseldienst?', answer: 'Bei Schlüsseldienst247 beginnt eine Notfall-Türöffnung bei CHF 149.- zum Festpreis, inklusive Anfahrt. Dieser Preis gilt tagsüber an Werktagen. Für Nachteinsätze, Wochenenden und Feiertage fällt ein transparenter Zuschlag an, der vorab mitgeteilt wird. Es gibt bei uns keine versteckten Kosten oder nachträgliche Preiserhöhungen.' },
+  { question: 'Was soll ich tun, wenn mein Kind in der Wohnung eingesperrt ist?', answer: 'Bewahren Sie Ruhe und beruhigen Sie Ihr Kind durch die Tür. Rufen Sie sofort unsere Notfall-Hotline 0800 247 365 an und schildern Sie die Situation. Wir priorisieren solche Einsätze und schicken umgehend einen Techniker. Wenn Ihr Kind in unmittelbarer Gefahr ist (z.B. Herd an, medizinischer Notfall), rufen Sie zusätzlich die 112 an.' },
+  { question: 'Kann der Notfall Schlüsseldienst auch Tresore öffnen?', answer: 'Ja, unsere spezialisierten Techniker können auch Tresore und Safes fachgerecht öffnen – sei es wegen eines vergessenen Codes, eines defekten Schlosses oder eines verlorenen Schlüssels. Die Tresoröffnung ist ab CHF 299.- verfügbar und erfolgt wenn möglich ohne Beschädigung des Tresors.' },
+  { question: 'Muss ich nach einer Notöffnung das Schloss wechseln?', answer: 'Nicht zwingend. Wenn die Tür schadenfrei geöffnet wurde und Sie Ihren Schlüssel wiederhaben, funktioniert das Schloss weiterhin normal. Bei Schlüsselverlust empfehlen wir jedoch dringend einen Zylindertausch, da der verlorene Schlüssel in falsche Hände geraten könnte. Auch nach einem Einbruch sollte das Schloss immer gewechselt werden. Unser Techniker berät Sie vor Ort zur besten Lösung.' },
+];
+---
+
+<Layout
+  title="Notfall Schlüsseldienst | Sofortige Hilfe | 0800 247 365"
+  description="Notfall Schlüsseldienst Schweiz ✓ Sofortige Hilfe bei Aussperrung ✓ 24/7 erreichbar ✓ Schadenfreie Öffnung ✓ Versicherungsgerechte Rechnung ☎ 0800 247 365"
+>
+  <section class="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="pt-2 md:pt-6">
+          <div class="inline-flex items-center gap-2 bg-cta-red/20 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-cta-red/40">
+            <span class="w-2 h-2 bg-cta-red rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium">Notfall? Sofort anrufen!</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading leading-tight mb-4">
+            Notfall <span class="text-accent">Schlüsseldienst</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white/80 mb-6 leading-relaxed max-w-lg">
+            Ausgesperrt, Schlüssel verloren, Einbruch? Unser <strong>Notfall Schlüsseldienst</strong> ist sofort zur Stelle. Professionelle Hilfe in 15-30 Minuten – rund um die Uhr, in der ganzen Schweiz.
+          </p>
+          <a href="tel:+41800247365" class="inline-flex items-center gap-3 bg-cta-red hover:bg-cta-red-dark text-white font-extrabold px-8 py-5 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl text-xl md:text-2xl mb-8 group">
+            <svg class="w-7 h-7 group-hover:animate-bounce" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            0800 247 365
+          </a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Sofortige Hilfe</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Schadenfreie Öffnung</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Versicherung akzeptiert</span>
+          </div>
+        </div>
+        <div class="lg:mt-0 mt-2"><ContactForm /></div>
+      </div>
+      <div class="mt-12"><TrustBadges /></div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-primary font-heading mb-6">Notfall Schlüsseldienst – sofortige Hilfe in jeder Notsituation</h2>
+      <div class="space-y-6 text-text-muted leading-relaxed">
+        <p>Ein Notfall kommt immer unerwartet. Ob die Wohnungstür hinter Ihnen ins Schloss fällt, während das Abendessen auf dem Herd steht, ob Sie nach einem langen Arbeitstag feststellen, dass Ihr Schlüssel verschwunden ist, oder ob Sie Spuren eines Einbruchversuchs an Ihrer Haustür entdecken – in solchen Momenten zählt jede Minute. Der <strong class="text-primary">Notfall Schlüsseldienst</strong> von Schlüsseldienst247 ist genau für diese Situationen geschaffen: schnell, professionell und verlässlich, wann immer Sie uns brauchen.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-2">Typische Notfallsituationen und die richtige Reaktion</h3>
+        <p>Nicht jede Situation mit einem verschlossenen Schloss ist gleich. Verschiedene Notfälle erfordern unterschiedliche Herangehensweisen. Hier erfahren Sie, wie Sie sich in den häufigsten Szenarien richtig verhalten:</p>
+
+        <div class="space-y-4">
+          <div class="bg-surface p-5 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Aussperrung aus der Wohnung</h4>
+            <p class="text-sm">Die häufigste Notfallsituation: Die Tür fällt zu, der Schlüssel liegt drinnen. Widerstehen Sie der Versuchung, die Tür mit Gewalt zu öffnen – ein beschädigtes Türblatt oder ein aufgebohrtes Schloss kosten ein Vielfaches einer professionellen Öffnung. Rufen Sie stattdessen unseren Notfall Schlüsseldienst an. Unsere Techniker verfügen über Spezialwerkzeug und jahrelange Erfahrung, um Ihre Tür in wenigen Minuten schadenfrei zu öffnen.</p>
+          </div>
+          <div class="bg-surface p-5 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Schlüssel verloren oder gestohlen</h4>
+            <p class="text-sm">Wenn Ihr Schlüssel verloren gegangen oder womöglich gestohlen wurde, besteht ein Sicherheitsrisiko. Neben der sofortigen Türöffnung empfehlen wir in diesem Fall dringend einen Zylindertausch, um unbefugten Zugang mit dem verlorenen Schlüssel zu verhindern. Unser Techniker kann beides in einem Einsatz erledigen und hat gängige Zylinder direkt im Fahrzeug dabei.</p>
+          </div>
+          <div class="bg-surface p-5 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Einbruch oder Einbruchversuch</h4>
+            <p class="text-sm">Nach einem Einbruch ist schnelles Handeln gefragt. Betreten Sie die Wohnung nicht, bevor die Polizei da war, um Spuren nicht zu zerstören. Rufen Sie zuerst die Polizei (117) und dann unseren Notfall Schlüsseldienst. Wir sichern Ihre Wohnung mit einem neuen Schloss und beraten Sie zu weiterführenden Einbruchschutz-Massnahmen wie Panzerriegeln oder Sicherheitszylindern.</p>
+          </div>
+          <div class="bg-surface p-5 rounded-xl border border-gray-100">
+            <h4 class="font-bold text-primary mb-2">Kind oder Haustier eingesperrt</h4>
+            <p class="text-sm">Wenn ein Kind oder ein Haustier allein in einer verschlossenen Wohnung eingesperrt ist, priorisieren wir Ihren Einsatz. Rufen Sie sofort an und teilen Sie uns die Dringlichkeit mit. Unser nächster Techniker macht sich umgehend auf den Weg. Bei unmittelbarer Gefahr für Leib und Leben rufen Sie zusätzlich die Notrufnummer 112 an.</p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Schritt-für-Schritt-Anleitung bei einer Aussperrung</h3>
+        <p>Wenn Sie sich in einer Notfallsituation befinden, hilft ein klarer Ablaufplan. Befolgen Sie diese Schritte für eine schnelle und stressfreie Lösung:</p>
+        <ol class="list-decimal pl-6 space-y-3">
+          <li><strong>Ruhe bewahren und Situation einschätzen:</strong> Besteht eine akute Gefahr (Herd an, Kind eingesperrt, Wasserschaden)? Wenn ja, rufen Sie zuerst den Notruf 112, dann uns. Wenn nicht, gehen Sie zum nächsten Schritt.</li>
+          <li><strong>Zweitschlüssel prüfen:</strong> Hat ein Nachbar, Familienmitglied oder die Hausverwaltung einen Ersatzschlüssel? Das kann Ihnen den Einsatz ersparen. Aber: Versuchen Sie niemals, selbst einzubrechen.</li>
+          <li><strong>Notfall Schlüsseldienst anrufen:</strong> Wählen Sie unsere kostenlose Hotline 0800 247 365. Beschreiben Sie kurz die Situation: Art der Tür, Ihr Standort und ob besondere Dringlichkeit besteht.</li>
+          <li><strong>Festpreis bestätigen lassen:</strong> Am Telefon erhalten Sie eine verbindliche Preisauskunft. Erst nach Ihrer Zustimmung wird der Techniker losgeschickt. So behalten Sie die volle Kostenkontrolle.</li>
+          <li><strong>Ausweis bereithalten:</strong> Unser Techniker wird Ihre Identität prüfen, bevor er die Tür öffnet. Halten Sie einen Ausweis bereit oder weisen Sie sich durch Ihre Klingelbeschriftung oder Post im Briefkasten aus.</li>
+          <li><strong>Rechnung aufbewahren:</strong> Bewahren Sie die Rechnung auf. In vielen Fällen übernimmt Ihre Hausratversicherung die Kosten ganz oder teilweise.</li>
+        </ol>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Versicherung und Kostenübernahme beim Notfall Schlüsseldienst</h3>
+        <p>Viele Menschen wissen nicht, dass ihre Versicherung die Kosten für einen <strong class="text-primary">Schlüsseldienst Notfall</strong> übernehmen kann. Folgende Versicherungstypen kommen in Frage:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Hausratversicherung:</strong> Viele Policen decken die Kosten für den Schlüsseldienst bei Schlüsselverlust oder nach Einbruch ab. Prüfen Sie, ob Ihre Police eine solche Klausel enthält.</li>
+          <li><strong>Haftpflichtversicherung:</strong> Wenn ein Dritter (z.B. ein Mieter) die Aussperrung verursacht hat, kann dessen Haftpflichtversicherung greifen.</li>
+          <li><strong>Assistance-Versicherungen:</strong> Kreditkarten, Automobilclubs und Reiseversicherungen bieten oft einen Schlüsseldienst als Assistance-Leistung an.</li>
+          <li><strong>Gebäudeversicherung:</strong> Bei Einbruchschäden am Gebäude selbst kommt häufig die Gebäudeversicherung des Eigentümers auf.</li>
+        </ul>
+        <p>Schlüsseldienst247 stellt Ihnen in jedem Fall eine detaillierte, versicherungsgerechte Rechnung aus, die alle notwendigen Angaben für die Erstattung enthält. Wir unterstützen Sie gerne bei der Abwicklung mit Ihrer Versicherung.</p>
+
+        <h3 class="text-xl font-bold text-primary font-heading pt-4">Prävention: So vermeiden Sie den nächsten Notfall</h3>
+        <p>Auch wenn wir jederzeit für Sie da sind, ist Vorbeugung besser als Nachsorge. Mit diesen einfachen Massnahmen reduzieren Sie das Risiko einer Aussperrung erheblich: Hinterlegen Sie einen Zweitschlüssel bei einer Vertrauensperson in der Nähe. Gewöhnen Sie sich an, beim Verlassen der Wohnung immer den Schlüssel bewusst einzustecken. Bringen Sie eine Türklinke statt eines Knaufs an der Innenseite an – so müssen Sie die Tür aktiv abschliessen. Erwägen Sie die Installation eines elektronischen Schliesssystems mit Code oder Fingerprint, das eine Aussperrung praktisch unmöglich macht. Unser Schlüsseldienst berät Sie gerne zu allen Möglichkeiten der Aussperrungsprävention.</p>
+      </div>
+    </div>
+  </section>
+
+  <ServiceCards />
+  <CTABanner title="Notfall? Jetzt Soforthilfe anfordern!" subtitle="Unser Notfall Schlüsseldienst ist 24/7 erreichbar. Schadenfreie Türöffnung in 15-30 Minuten – mit Festpreisgarantie und versicherungsgerechter Rechnung." />
+  <FAQ items={faqItems} title="Häufige Fragen zum Notfall Schlüsseldienst" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Notfall Schlüsseldienst Schweiz",
+    "provider": {
+      "@type": "Locksmith",
+      "name": "Schlüsseldienst247",
+      "telephone": "+41800247365",
+      "url": "https://schluesseldienst247.ch"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Schweiz"
+    },
+    "serviceType": "Notfall Schlüsseldienst",
+    "description": "Notfall Schlüsseldienst in der Schweiz für sofortige Hilfe bei Aussperrung, Schlüsselverlust und Einbruch. 24/7 erreichbar, schadenfreie Öffnung, versicherungsgerechte Abrechnung.",
+    "availableChannel": {
+      "@type": "ServiceChannel",
+      "servicePhone": {
+        "@type": "ContactPoint",
+        "telephone": "+41800247365",
+        "contactType": "emergency",
+        "availableLanguage": "German",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      }
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "CHF",
+      "lowPrice": "149",
+      "highPrice": "499",
+      "offers": [
+        { "@type": "Offer", "name": "Notfall-Türöffnung", "price": "149", "priceCurrency": "CHF" },
+        { "@type": "Offer", "name": "Zylinderwechsel nach Notfall", "price": "199", "priceCurrency": "CHF" },
+        { "@type": "Offer", "name": "Tresoröffnung Notfall", "price": "299", "priceCurrency": "CHF" }
+      ]
+    }
+  })} />
+</Layout>

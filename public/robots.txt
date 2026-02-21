@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://schluesseldienst247.ch/sitemap-index.xml
